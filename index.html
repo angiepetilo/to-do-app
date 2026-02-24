@@ -1,59 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A clean and modern To-Do list app built with pure HTML, CSS, and JavaScript." />
-  <title>To-Do App</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A clean, modern To-Do list app." />
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
 </head>
+
 <body>
 
-  <div class="app-wrapper">
-    <div class="card">
+    <div class="phone-shell">
 
-      <!-- Header -->
-      <div class="header">
-        <div class="header-icon">✅</div>
-        <h1>My Tasks</h1>
-        <p class="subtitle">Stay organized, stay productive</p>
-      </div>
+        <!-- ===== HEADER ===== -->
+        <div class="header" id="header">
+            <div class="header-top">
+                <button class="icon-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+                <div class="filter-chips">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="active">Active</button>
+                    <button class="chip" data-filter="done">Done</button>
+                </div>
+            </div>
+            <h1 class="header-title">My Tasks</h1>
+            <p class="header-sub" id="taskCount">0 items</p>
+        </div>
 
-      <!-- Input Area -->
-      <div class="input-area">
-        <input
-          type="text"
-          id="taskInput"
-          class="task-input"
-          placeholder="Add a new task..."
-          maxlength="120"
-          autocomplete="off"
-        />
-        <button id="addBtn" class="add-btn" aria-label="Add task">
-          <span class="plus-icon">+</span>
-        </button>
-      </div>
+        <!-- ===== TASK BODY ===== -->
+        <div class="body-scroll">
 
-      <!-- Filter Tabs -->
-      <div class="filter-tabs" role="tablist">
-        <button class="tab active" data-filter="all"    role="tab">All</button>
-        <button class="tab"        data-filter="active" role="tab">Active</button>
-        <button class="tab"        data-filter="done"   role="tab">Done</button>
-      </div>
+            <!-- Add new item row -->
+            <div class="add-row" id="openModalBtn">
+                <span class="add-row-text">Add a new item…</span>
+                <button class="add-row-btn" aria-label="Add task">+</button>
+            </div>
 
-      <!-- Task List -->
-      <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+            <!-- Task list -->
+            <ul class="task-list" id="taskList" aria-label="Task list"></ul>
 
-      <!-- Footer -->
-      <div class="footer" id="footer">
-        <span id="taskCount" class="task-count"></span>
-        <button id="clearDoneBtn" class="clear-btn" style="display:none;">Clear Completed</button>
-      </div>
+            <!-- Footer: clear completed -->
+            <div class="footer" id="footer">
+                <button class="clear-btn" id="clearDoneBtn" style="display:none;">Clear Completed</button>
+            </div>
+        </div>
 
+    </div><!-- /phone-shell -->
+
+    <!-- ===== NEW TASK MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+            <div class="modal-header">
+                <button class="modal-close" id="modalClose" aria-label="Close">&#8249;</button>
+                <h2 id="modalTitle">New Task</h2>
+                <span></span><!-- spacer -->
+            </div>
+
+            <div class="modal-body">
+                <!-- Description -->
+                <div class="field-group">
+                    <textarea id="taskDesc" class="field-textarea" placeholder="Add a description…" rows="3"
+                        maxlength="200"></textarea>
+                </div>
+
+                <!-- Category / Color -->
+                <div class="field-group field-row">
+                    <label class="field-label" for="taskCategory">Category</label>
+                    <div class="field-right">
+                        <select id="taskCategory" class="field-select">
+                            <option value="blue" data-color="#1a237e">Work</option>
+                            <option value="orange" data-color="#f57c00">Home</option>
+                            <option value="pink" data-color="#e91e8c">Personal</option>
+                            <option value="red" data-color="#e53935">Important</option>
+                            <option value="teal" data-color="#00897b">Health</option>
+                            <option value="purple" data-color="#7b1fa2">Fun</option>
+                        </select>
+                        <span class="cat-dot-preview" id="catDotPreview"></span>
+                    </div>
+                </div>
+
+                <!-- Date -->
+                <div class="field-group field-row">
+                    <label class="field-label" for="taskDate">Date</label>
+                    <div class="field-right">
+                        <input type="date" id="taskDate" class="field-input" />
+                        <span class="field-icon">&#128197;</span>
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div class="field-group field-row">
+                    <label class="field-label" for="taskTime">Time</label>
+                    <div class="field-right">
+                        <input type="time" id="taskTime" class="field-input" />
+                        <span class="field-icon">&#128336;</span>
+                    </div>
+                </div>
+
+                <!-- Important -->
+                <div class="field-group field-row">
+                    <label class="field-label" for="taskImportant">Important?</label>
+                    <div class="field-right">
+                        <input type="checkbox" id="taskImportant" class="field-checkbox" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="done-btn" id="doneBtn">Done</button>
+            </div>
+
+        </div>
     </div>
-  </div>
 
-  <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
+
 </html>
